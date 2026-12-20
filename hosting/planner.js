@@ -1,3 +1,4 @@
+import { checkout } from "./checkout.js";
 import {
   solve,
   suggestions,
@@ -376,7 +377,7 @@ function readOffer(form) {
 const repo = "https://github.com/chizzydev/BeforeStock";
 const external = (label, anchor) =>
   `<a rel="noreferrer" target="_blank" href="${repo}#${anchor}">${label} ↗</a>`;
-const scope = `<div class="scope">Plan in this tab. Use fictional details. ${external("Run locally to sign on Stellar testnet", "how-to-run")} ${external("View receipts", "inspect-two-recorded-testnet-purchases")}</div>`;
+const scope = `<div class="scope">Stellar testnet · Use fictional details. ${external("View receipts", "inspect-two-recorded-testnet-purchases")} <button id="saved" class="btn secondary small-btn" data-pay="saved" hidden>Saved purchases</button></div>`;
 identity.innerHTML = btn("Start an order", "custom", "secondary small-btn");
 document.querySelector(".top").insertAdjacentHTML("afterend", scope);
 let changed = false;
@@ -422,13 +423,14 @@ function desk() {
     ? `<p>One way to reach the minimum</p>${(changes[0].requests || [changes[0]]).map((r) => `<p>${esc(r.name)} could raise its extra ${esc((r.field === "extraBase" ? q.base : q.accent).name)} limit from ${r.from} to ${r.to ?? r.from + 1}.</p>`).join("")}`
     : "";
   main.innerHTML = `<div class="catalog-title"><div><div class="eyebrow">${esc(q.supplier)} · USD</div><h1>${esc(q.name)}</h1></div><div class="actions">${btn("Edit quote", "edit", "secondary small-btn")}${offers.length < 6 ? btn("Add shop", "add", "small-btn") : ""}</div></div>
+${p ? `<div class="pay-bar"><strong>${money(p.total)} · ${esc(q.supplier)}</strong><button class="btn" data-pay="choose">Set up payment</button></div>` : ""}
 ${p ? commercialSummary() : `<section class="panel"><h2>${offers.length ? "No purchase fits these limits." : "Add your first shop."}</h2>${hint || "Check the minimum quantity, customer orders and shop budgets."}</section>${commercialSummary()}`}
 <section class="panel ready-desk">${choices}
 ${p ? `<details><summary>Quantities and shop allocations</summary>${planStats(p)}${allocationTable(p)}</details>` : ""}
 <details ${p ? "" : "open"} id="shops"><summary>Shop orders and limits (${offers.length})</summary>${offers.map((o) => `<div class="stat-line"><span><b>${esc(o.name)}</b><br>${count(o.baseOnly + pairs(o), "request")} · ${money(o.stockBudget)} stock / ${money(o.totalBudget)} total</span><div>${btn("Edit shop", "seat", "secondary small-btn", `data-id="${o.id}"`)} ${btn("Remove", "remove", "subtle small-btn", `data-id="${o.id}"`)}</div></div>`).join("")}</details>
 <details><summary>Supplier prices and customer budgets</summary>${quoteSummary(q)}${demandGroups(p)}${diagnostics()}</details>
 </section>
-<section class="panel"><h3>Ready to ask the shops?</h3>Open the same example or re-enter your quote and limits locally. This draft stays in this tab. ${external("Invite shops and collect signatures", "how-to-run")} · ${external("Inspect testnet payments", "inspect-two-recorded-testnet-purchases")}</section>`;
+`;
 }
 function top() {
   main.focus();
@@ -545,3 +547,15 @@ handle("submit", (e) => {
   top();
 });
 reset();
+checkout({
+  main,
+  esc,
+  money,
+  date,
+  desk,
+  getPlan: () => ({
+    quote: order.quote,
+    offers: order.offers,
+    plan: plans()[selection],
+  }),
+});

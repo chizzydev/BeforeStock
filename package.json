@@ -23,7 +23,8 @@
     "test:negative-live": "node tests/negative-live.ts",
     "build:planner": "node hosting/build.mjs",
     "start:planner": "node build/server.mjs",
-    "test:planner": "node hosting/check.mjs"
+    "test:planner": "node hosting/check.mjs",
+    "test:hosted": "node hosting/isolation.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.57.0",

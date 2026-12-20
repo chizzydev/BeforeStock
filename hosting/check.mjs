@@ -147,21 +147,25 @@ try {
       await page.evaluate(() => localStorage.length + sessionStorage.length),
     ).toBe(0);
   await Promise.all(
-    ["/", "/planner.js", "/styles.css", "/THIRD-PARTY-NOTICES.txt"].map(
-      async (path) => {
-        const response = await fetch(base + path);
-        expect(response.status).toBe(200);
-        expect(response.headers.get("content-security-policy")).toContain(
-          "connect-src 'none'",
-        );
-        expect(
-          Buffer.compare(
-            Buffer.from(await response.arrayBuffer()),
-            readFileSync("build" + (path === "/" ? "/index.html" : path)),
-          ),
-        ).toBe(0);
-      },
-    ),
+    [
+      "/",
+      "/planner.js",
+      "/signer.js",
+      "/styles.css",
+      "/THIRD-PARTY-NOTICES.txt",
+    ].map(async (path) => {
+      const response = await fetch(base + path);
+      expect(response.status).toBe(200);
+      expect(response.headers.get("content-security-policy")).toContain(
+        "connect-src 'self'",
+      );
+      expect(
+        Buffer.compare(
+          Buffer.from(await response.arrayBuffer()),
+          readFileSync("build" + (path === "/" ? "/index.html" : path)),
+        ),
+      ).toBe(0);
+    }),
   );
   expect(await (await fetch(base + "/health")).text()).toBe("ok");
   for (const path of [
