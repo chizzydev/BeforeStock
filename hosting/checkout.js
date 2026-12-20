@@ -79,7 +79,7 @@ ${p.allocations
     if (previous) return runExisting(previous);
     shell(
       plan.quote.name,
-      `<section class="panel tint"><h2>Who will sign?</h2><div class="pay-options"><div><p>You control a separate test identity for each shop. Review and sign one share at a time.</p>${button("Prepare all shop accounts", "solo")}</div><div><p>Each shop joins from a different browser and signs its own share. You coordinate the purchase.</p>${button("Invite separate shops", "shared", "", "secondary")}</div></div><p class="small">Use fictional details only. Shops see the order and limits. Preparation creates disposable accounts. Keep this browser profile. Open purchases last 24 hours, submitted purchases seven days.</p></section>${breakdown(plan)}`,
+      `<section class="panel tint"><h2>Who will sign?</h2><div class="pay-options"><div><p>You control a separate test identity for each shop. Review and sign one share at a time.</p>${button("Prepare all shop accounts", "solo")}</div><div><p>Each shop joins from a different browser and signs its own share. You coordinate the purchase.</p>${button("Invite separate shops", "shared", "", "secondary")}</div></div><p class="small">Shops see the order and limits. Return in this browser to access your purchase. Open purchases last 24 hours, submitted purchases seven days.</p></section>${breakdown(plan)}`,
     );
   }
   function reference(s, a) {
@@ -442,7 +442,7 @@ ${p.allocations
     link = { id, shop, code, version: 1 };
     shell(
       "Join a supplier purchase",
-      `<section class="panel"><h2>Use this browser for your shop</h2><p>Only continue if the organizer sent you this link. Joining creates your disposable signing identity here. You can inspect the purchase and decline before signing.</p>${button("Join as a shop", "join")}</section>`,
+      `<section class="panel"><h2>Use this browser for your shop</h2><p>Only continue if the organizer sent you this link. You’ll sign for your shop in this browser. You can inspect the purchase and decline before signing.</p>${button("Join as a shop", "join")}</section>`,
     );
   }
 }

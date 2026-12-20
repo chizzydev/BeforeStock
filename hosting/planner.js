@@ -377,7 +377,7 @@ function readOffer(form) {
 const repo = "https://github.com/chizzydev/BeforeStock";
 const external = (label, anchor) =>
   `<a rel="noreferrer" target="_blank" href="${repo}#${anchor}">${label} ↗</a>`;
-const scope = `<div class="scope">Stellar testnet · Use fictional details. ${external("View receipts", "inspect-two-recorded-testnet-purchases")} <button id="saved" class="btn secondary small-btn" data-pay="saved" hidden>Saved purchases</button></div>`;
+const scope = `<div class="scope">Stellar testnet ${external("View receipts", "inspect-two-recorded-testnet-purchases")} <button id="saved" class="btn secondary small-btn" data-pay="saved" hidden>Saved purchases</button></div>`;
 identity.innerHTML = btn("Start an order", "custom", "secondary small-btn");
 document.querySelector(".top").insertAdjacentHTML("afterend", scope);
 let changed = false;

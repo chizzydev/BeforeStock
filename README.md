@@ -26,12 +26,12 @@ Loop Supply would take two of those seven kits. The extra kit costs $46, both to
 
 ### Pay the supplier on Railway
 
-Press **+**, then **See the purchase →** and **Set up payment**. You can also use any feasible custom order. No wallet, installation or personal details are needed. Use fictional shop details. Planning stays in this tab until you choose a payment route.
+Press **+**, then **See the purchase →** and **Set up payment**. You can also use any feasible custom order. No wallet, installation or personal details are needed. Planning stays in this tab until you choose a payment route.
 
-- **Prepare all shop accounts** lets you explore all roles. You control one disposable signing key per shop. Approve each share, choose **Prepare joint payment**, then sign each amount separately. Choose **Submit payment** once.
+- **Prepare all shop accounts** lets you explore all roles. You control one separate signing key per shop. Approve each share, choose **Prepare joint payment**, then sign each amount separately. Choose **Submit payment** once.
 - **Invite separate shops** makes you the organizer. Send one private, single-use link per shop. Each participant selects **Join as a shop** in a separate browser profile or device. Generating a new link replaces the previous one. Unclaimed links expire after 30 minutes. Choose **Refresh**, then **Prepare group accounts** once everyone has joined. Each shop refreshes and chooses **Prepare my account**. Refresh after each handoff. Shops approve their own shares, the organizer prepares the joint payment, shops sign, then the organizer submits.
 
-The order and limits are visible to the group. The supplier is a disposable recipient controlled by the app. A refusal stops the purchase. **Request fresh reviews** requires everyone to approve again. Changed terms need a new purchase. Signing lasts up to five minutes.
+The order and limits are visible to the group. The supplier is a testnet account controlled by the app. A refusal stops the purchase. **Request fresh reviews** requires everyone to approve again. Changed terms need a new purchase. Signing lasts up to five minutes.
 
 A signature is not a receipt. After an interruption, open **Saved purchases** in the original profile and refresh. Choose **Check payment** if the outcome is unknown. Never replace an unresolved payment. When confirmed, inspect the transaction, export the supplier CSV or print the purchase.
 
@@ -44,11 +44,11 @@ BSUSD is a Stellar testnet asset with no cash value. Public addresses and amount
 
 ![Two More compares the original quote with the lower quote and shows each shop’s stock and payment.](docs/two-more.png)
 
-These are fictional orders. Quotes exclude shipping, taxes, currency conversion and network fees. A purchase request does not guarantee production or delivery.
+Quotes exclude shipping, taxes, currency conversion and network fees. A purchase request does not guarantee production or delivery.
 
 ## When a lower group price costs one shop more
 
-Try **Start an order** with a single product and these recorded [Adafruit Feather RP2040 prices](https://www.adafruit.com/product/4884). Use invented names and a future closing date. The prices are an example, subject to change. The supplier has no involvement in this exercise.
+Try **Start an order** with a single product and these recorded [Adafruit Feather RP2040 prices](https://www.adafruit.com/product/4884). Choose a future closing date. The prices are an example, subject to change. The supplier has no involvement in this exercise.
 
 | Minimum units | Price per unit |
 |---:|---:|
@@ -93,7 +93,7 @@ Open [http://127.0.0.1:4283/](http://127.0.0.1:4283/). Subsequent starts need on
 | `PORT` | `4283` | Local server port |
 | `BEFORESTOCK_DB` | `data/orders4.sqlite` | Local order database |
 
-Keep the same browser profile, origin and database to resume a purchase. Run one writer per database. Use the local server on a trusted machine. Open invitations in different browser profiles on that same machine. Loopback URLs do not connect other devices. Keep invitation links private. Use synthetic data only.
+Keep the same browser profile, origin and database to resume a purchase. Run one writer per database. Use the local server on a trusted machine. Open invitations in different browser profiles on that same machine. Loopback URLs do not connect other devices. Keep invitation links private.
 
 ### Local payment flow
 
@@ -132,7 +132,7 @@ Run `node hosting/receipts.mjs` after installation to check these live records w
 - [Order service](src/server.ts) manages drafts, proposals and shop decisions using Node and SQLite. The [browser signer](src/browser-signing.ts) keeps non-exportable shop keys in the browser using Web Crypto and IndexedDB. Restoring the order database alone cannot recover a lost browser key.
 - [Payment coordination](src/payment-service.ts) and the [Stellar integration](src/stellar.ts) place one transfer per paying shop in a single time-limited transaction. If any operation fails, none of the merchandise payments take effect. Network fees may still apply.
 
-The operator controls the synthetic issuer and recipient. The pilot demonstrates payment coordination. It does not verify real-world counterparties, hold goods in escrow, arrange shipping or guarantee refunds.
+The operator controls the testnet issuer and recipient. The pilot demonstrates payment coordination. It does not verify real-world counterparties, hold goods in escrow, arrange shipping or guarantee refunds.
 
 ## Rebuild the hosted app
 

@@ -599,7 +599,7 @@ export class PaymentService {
     }
     if (spendableAsset(account, g.issuer) < target)
       throw Error(
-        "The shop has insufficient synthetic funds. Start a fresh testnet copy or reduce its proposed share.",
+        "The shop has an insufficient BSUSD balance. Start a fresh testnet copy or reduce its proposed share.",
       );
     w.ready = true;
     w.fundedCents = Math.max(w.fundedCents, offer.totalBudget);
@@ -661,7 +661,7 @@ export class PaymentService {
       )
         throw Error(
           allocation.name +
-            " has insufficient synthetic funds or its signer configuration changed.",
+            " has an insufficient BSUSD balance or its signer configuration changed.",
         );
       observations[account.account_id] = balanceAmount(account, b.issuer);
     }

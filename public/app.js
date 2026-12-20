@@ -799,7 +799,7 @@ function testnetCopyPanel() {
 function paymentDetails(a, compact = false) {
   const binding = order.proposal?.binding;
   if (!binding) return "";
-  return `<details class="network-details ${compact ? "" : "no-print"}"><summary>Test network details</summary><dl class="technical"><dt>Network</dt><dd>Stellar testnet</dd><dt>Asset</dt><dd>BSUSD · synthetic test units</dd><dt>Asset issuer</dt><dd>${esc(binding.issuer)}</dd><dt>Receiving account</dt><dd>${esc(binding.receiver)}</dd><dt>Fee account</dt><dd>${esc(binding.coordinator)}</dd>${a ? `<dt>${a.status === "confirmed" ? "Confirmed transaction" : "Intended transaction reference"}</dt><dd>${esc(a.hash)}</dd><dt>Order digest</dt><dd>${esc(a.digest)}</dd><dt>Sequence</dt><dd>${esc(a.sequence)}</dd><dt>Signing deadline</dt><dd>${date(new Date(a.maxTime * 1000).toISOString())}</dd>` : ""}${Object.entries(
+  return `<details class="network-details ${compact ? "" : "no-print"}"><summary>Test network details</summary><dl class="technical"><dt>Network</dt><dd>Stellar testnet</dd><dt>Asset</dt><dd>BSUSD</dd><dt>Asset issuer</dt><dd>${esc(binding.issuer)}</dd><dt>Receiving account</dt><dd>${esc(binding.receiver)}</dd><dt>Fee account</dt><dd>${esc(binding.coordinator)}</dd>${a ? `<dt>${a.status === "confirmed" ? "Confirmed transaction" : "Intended transaction reference"}</dt><dd>${esc(a.hash)}</dd><dt>Order digest</dt><dd>${esc(a.digest)}</dd><dt>Sequence</dt><dd>${esc(a.sequence)}</dd><dt>Signing deadline</dt><dd>${date(new Date(a.maxTime * 1000).toISOString())}</dd>` : ""}${Object.entries(
     binding.accounts,
   )
     .map(
@@ -983,7 +983,7 @@ function render() {
     order.role === "lead" &&
     order.group &&
     !paymentLocked()
-      ? `<section class="panel test-copy no-print" style="margin-top:19px"><div><h3>Need a fresh test group?</h3><p class="small">If a shop lost its browser key or the test network reset, make a separate copy with new disposable accounts. The old order stays saved.</p></div>${btn("Start fresh testnet copy", "test-copy", "secondary")}</section>`
+      ? `<section class="panel test-copy no-print" style="margin-top:19px"><div><h3>Need a fresh test group?</h3><p class="small">If a shop lost its browser key or the test network reset, make a separate copy with new testnet accounts. The old order stays saved.</p></div>${btn("Start fresh testnet copy", "test-copy", "secondary")}</section>`
       : "");
   document.querySelector("footer span:nth-child(2)").textContent = isTestnet()
     ? "Stellar testnet"
