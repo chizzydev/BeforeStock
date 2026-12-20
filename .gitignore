@@ -1,0 +1,23 @@
+# Local-only material
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+*.log
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+.DS_Store
+
+data/
+/public/payment-signing.js
+
+/artifacts/

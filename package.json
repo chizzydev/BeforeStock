@@ -1,0 +1,39 @@
+{
+  "name": "beforestock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test tests/domain.test.ts tests/api.test.ts tests/payment.test.ts",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:browser": "playwright test",
+    "format": "prettier --write \"src/**/*.ts\" \"public/app.js\" \"public/styles.css\" \"public/index.html\" \"tests/**/*.ts\" \"scripts/*.mjs\" package.json tsconfig.json playwright.config.ts playwright.live.config.ts \"hosting/*.{js,mjs,css}\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"public/app.js\" \"public/styles.css\" \"public/index.html\" \"tests/**/*.ts\" \"scripts/*.mjs\" package.json tsconfig.json playwright.config.ts playwright.live.config.ts \"hosting/*.{js,mjs,css}\"",
+    "bundle": "node scripts/bundle.mjs",
+    "prestart": "npm run bundle",
+    "pretest:browser": "npm run bundle",
+    "test:live": "playwright test --config=playwright.live.config.ts",
+    "pretest:live": "npm run bundle",
+    "test:negative-live": "node tests/negative-live.ts",
+    "build:planner": "node hosting/build.mjs",
+    "start:planner": "node build/server.mjs",
+    "test:planner": "node hosting/check.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "@types/node": "24.10.1",
+    "esbuild": "0.28.2",
+    "prettier": "3.7.4",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
+  },
+  "license": "MIT"
+}

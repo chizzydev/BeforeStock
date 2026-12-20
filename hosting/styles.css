@@ -1,0 +1,74 @@
+.scope {
+  background: var(--pale);
+  font-size: 14px;
+  padding: 8px 12px;
+  text-align: center;
+}
+.scope a {
+  font-weight: 600;
+  margin-left: 10px;
+}
+.reset {
+  margin-left: auto;
+}
+.top #identity {
+  margin-left: 0;
+}
+.panel + .panel {
+  margin-top: 16px;
+}
+h1,
+.stat-line,
+.impact,
+.quote-item {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .top {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .scope {
+    font-size: 13px;
+  }
+  .scope a {
+    margin-left: 4px;
+  }
+  .top .btn {
+    padding: 7px;
+  }
+  .stat-line {
+    flex-wrap: wrap;
+  }
+  .stat-line > * {
+    min-width: 0;
+  }
+  .catalog-title {
+    flex-wrap: wrap;
+  }
+}
+.top .reset .btn {
+  color: white;
+  border-color: #8c98b6;
+  background: transparent;
+}
+.top .reset .btn:hover {
+  background: #283855;
+}
+.notice:empty {
+  display: none;
+}
+.catalog-title > div {
+  min-width: 0;
+}
+.catalog-title .actions {
+  flex-shrink: 0;
+}
+@media (max-width: 460px) {
+  .top .brand {
+    font-size: 18px;
+  }
+  .top .btn {
+    font-size: 13px;
+  }
+}
