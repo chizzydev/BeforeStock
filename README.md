@@ -2,7 +2,7 @@
 
 **Independent shops can meet a supplier’s minimum, split the extra stock and pay together without one shop covering the whole bill.**
 
-[Try BeforeStock](https://beforestock-production.up.railway.app/) · [Run locally](#how-to-run) · [See the Stellar payments](#inspect-two-recorded-testnet-purchases) · [Explore the code](#how-it-works)
+[Try BeforeStock](https://beforestock-production.up.railway.app/) · [Watch the 3:20 demo](https://youtu.be/r4DMbWpwQSM) · [Run locally](#how-to-run) · [See the Stellar payments](#inspect-two-recorded-testnet-purchases) · [Explore the code](#how-it-works)
 
 Three keyboard shops are **18 orders short** of a supplier’s minimum. BeforeStock finds a way to close the gap with **one extra kit**.
 
@@ -230,6 +230,8 @@ node hosting/receipts.mjs
 Check that the transaction succeeded and that its payments have distinct sources, one destination and the same asset issuer within that order. Each group uses its own test issuer. Testnet resets can remove historical records. A fresh run produces new accounts and a new hash.
 
 ### Tidepool with three separate invitations
+
+[Watch the shops approve and sign this purchase](https://youtu.be/r4DMbWpwQSM), then compare their payments with the Stellar record below.
 
 For this recorded purchase, one operator used four separate browser sessions, one for the organizer and one for each invited shop. The recording shortens account setup and network waits. This is a different transaction from the guided Tidepool run above.
 
