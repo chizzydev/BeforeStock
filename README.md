@@ -1,6 +1,8 @@
 # BeforeStock
 
-**Independent shops can meet a supplier’s minimum, split the extra stock and pay together without one shop covering the whole bill.**
+**BeforeStock helps independent shops discover how buying together can lower costs, unlock more customer orders and meet supplier minimums without exceeding individual budgets.**
+
+It calculates what to buy, when buying more costs less, how to share extra inventory and what each shop would pay. Once everyone agrees, each shop pays its own share through a single coordinated payment on Stellar, without anyone having to cover the entire bill.
 
 [Try BeforeStock](https://beforestock-production.up.railway.app/) · [Watch the 3:20 demo](https://youtu.be/r4DMbWpwQSM) · [Run locally](#how-to-run) · [See the Stellar payments](#inspect-two-recorded-testnet-purchases) · [Explore the code](#how-it-works)
 
