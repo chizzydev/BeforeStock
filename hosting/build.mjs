@@ -70,7 +70,6 @@ writeFileSync(
   "build/index.html",
   read("public/index.html")
     .replace("/app.js", "/planner.js")
-    .replace("</head>", '<link rel="icon" href="data:,"></head>')
     .replace(
       "Collective purchasing",
       '<button class="btn subtle small-btn" data-action="reset">Reset</button>',
